@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<li>
+<a href="{% url 'create_post' %}">Create Post</a>
+</li>
+<li>
+<a href="{% url 'log_out' %}">Log Out</a>
+</li>
+
+<table border="1" cellpadding="10">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Content</th>
+            <th>Author</th>
+            <th>Edit</th>
+
+            {% if request.user.groups.all.0.name == "Admin" %}
+            <th>Delete</th>
+            {% endif %}
+
+            <th>Detail</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for post in posts %}
+        <tr>
+            <td>{{ post.title }}</td>
+            <td>{{ post.content }}</td>
+            <td>{{ post.author }}</td>
+
+            <!-- Edit Button -->
+            <td>
+                <a href="{% url 'edit_post' post.id %}">Edit</a>
+            </td>
+
+            <!-- Delete Button (Admin Only) -->
+                {% if request.user.groups.all.0.name == "Admin" %}
+
+            <td>
+                    <a href="{% url 'delete_post' post.id %}">Delete</a>
+            </td>
+                {% endif %}
+
+
+            <td>
+                <a href="{% url 'detail_post' post.id %}">Detail</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

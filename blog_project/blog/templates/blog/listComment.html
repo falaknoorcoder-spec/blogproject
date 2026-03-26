@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<table border="1" cellpadding="10">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Content</th>
+            <th>Author</th>
+            <th>Detail Page</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for post in posts %}
+        <tr>
+            <td>{{ post.title }}</td>
+            <td>{{ post.content }}</td>
+            <td>{{ post.author }}</td>
+
+<td>
+    <a href="{% url 'social_detail' post.id %}">Detail</a>
+</td>
+
+
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

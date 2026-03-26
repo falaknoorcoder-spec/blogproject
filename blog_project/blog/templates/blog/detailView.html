@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1 style="text-align:center">
+    {{post.title}}
+</h1>
+<p>
+    {{post.content}}
+</p>
+{% if post.comments.all %}
+
+    <h2>All Comments</h2>
+    <ul>
+          {% for comment in post.comments.all %}
+         <li>{{comment.text}}</li>
+                {% endfor %}
+    </ul>
+
+
+
+{% endif %}
+
+
+{% endblock %}

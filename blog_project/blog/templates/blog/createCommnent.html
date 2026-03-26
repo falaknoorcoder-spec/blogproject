@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<table border="1" cellpadding="10">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Content</th>
+            <th>Author</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr>
+            <td>{{ post.title }}</td>
+            <td>{{ post.content }}</td>
+            <td>{{ post.author }}</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Add Comment</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    <textarea name="comment" id="comment_id" rows="4" cols="40"></textarea>
+
+    <br><br>
+    <button type="submit">Submit</button>
+</form>
+
+{% endblock %}
